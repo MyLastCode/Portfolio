@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tyler McDonald — Computer Science Portfolio</title>
+  <meta name="description" content="Tyler McDonald — computer science student at the University of Tennessee who designs and builds apps.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Scroll progress bar -->
+  <div class="progress" aria-hidden="true"><div class="progress__bar"></div></div>
+
+  <!-- ====== Links: change these two lines to your profiles ====== -->
+  <!-- GitHub:   https://github.com/MyLastCode            -->
+  <!-- LinkedIn: https://www.linkedin.com/in/tyler-mcdonald-05465a417/    -->
+
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a href="#top" class="logo">~/tyler-mcdonald<span class="cursor" aria-hidden="true"></span></a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="#projects">./projects</a>
+        <a href="#roadmap">./roadmap</a>
+        <a href="#stack">./stack</a>
+        <a href="#contact">./contact</a>
+        <span class="nav__divider" aria-hidden="true"></span>
+        <a class="btn btn--accent btn--sm" href="https://github.com/MyLastCode" target="_blank" rel="noopener">github ↗</a>
+        <a class="btn btn--accent btn--sm" href="https://www.linkedin.com/in/tyler-mcdonald-05465a417/" target="_blank" rel="noopener">linkedin ↗</a>
+        <a class="btn btn--outline btn--sm" href="resume.pdf" target="_blank" rel="noopener">resume.pdf ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero dots">
+      <div class="container hero__inner">
+        <div class="hero__intro">
+          <p class="prompt reveal">$ whoami</p>
+          <h1 class="hero__name reveal">Tyler McDonald</h1>
+          <p class="hero__tagline reveal">Computer science student who <mark>designs and builds</mark> apps people actually want to use.</p>
+          <div class="chips reveal">
+            <span class="chip chip--box">CS @ University of Tennessee</span>
+            <span class="chip chip--box"><span class="dot" aria-hidden="true"></span>open to internships</span>
+          </div>
+          <div class="hero__ctas reveal">
+            <a class="btn btn--dark" href="#projects">view projects →</a>
+            <a class="btn btn--outline" href="mailto:tmcdon22@vols.utk.edu">get in touch</a>
+          </div>
+        </div>
+
+        <div class="code reveal" aria-label="About Tyler, written as JavaScript">
+          <div class="code__bar"><span></span><span></span><span></span><em>about.js</em></div>
+          <pre class="code__body"><code id="typed"></code><span class="code__caret" aria-hidden="true"></span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="container stack-40">
+        <div class="section__head reveal">
+          <h2><span class="num">01</span>Projects</h2>
+          <span class="comment">// what I'm building right now</span>
+        </div>
+
+        <article class="card card--featured lift reveal">
+          <div class="card__media dots">
+            <div class="slideshow" data-slideshow aria-roledescription="carousel" aria-label="Wafted app screens">
+              <div class="phone">
+                <img class="slide is-active" src="images/wafted-collection.jpg" alt="Wafted collection screen: fragrances shown as bottles on shelves">
+                <img class="slide" src="images/wafted-fragrance-detail-light.jpg" alt="Fragrance detail screen with main accords and top, heart and base notes" loading="lazy">
+                <img class="slide" src="images/wafted-add-to-collection-light.jpg" alt="Adding a fragrance to the collection" loading="lazy">
+                <img class="slide" src="images/wafted-collection-grid-light.jpg" alt="Collection screen in grid view, light mode" loading="lazy">
+                <img class="slide" src="images/wafted-settings-dark.jpg" alt="Settings screen, dark mode" loading="lazy">
+              </div>
+              <div class="slideshow__dots"></div>
+            </div>
+          </div>
+          <div class="card__info">
+            <div class="labels">
+              <span class="path">wafted/README.md</span>
+              <span class="status status--live">● in progress</span>
+              <span class="status">featured</span>
+            </div>
+            <h3 class="card__title card__title--lg">Wafted</h3>
+            <p class="card__text card__text--lg">A mobile app for showcasing fragrance collections. Users sign up, catalog the scents they own, and share their collection — designed in Figma, built from the ground up.</p>
+            <div class="tags"><span>iOS / Android</span><span>Firestore</span><span>Cloudinary</span><span>Figma</span></div>
+            <div class="card__links"><a href="wafted.html">→ case study</a><a href="https://github.com/MyLastCode/wafted-app" target="_blank" rel="noopener">→ github</a></div>
+          </div>
+        </article>
+
+        <article class="card card--featured lift reveal">
+          <div class="card__media dots">
+            <div class="slideshow" data-slideshow aria-roledescription="carousel" aria-label="FastFood Health Tracker app screens">
+              <div class="phone">
+                <img class="slide is-active" src="images/fastfood-map.png" alt="Map of restaurants, each pin showing a score out of 100" loading="lazy">
+                <img class="slide" src="images/fastfood-detail-good.png" alt="Restaurant card with its overall score and inspection, food quality and healthiness scores" loading="lazy">
+                <img class="slide" src="images/fastfood-report.png" alt="Full report explaining a restaurant's score and what inspectors found" loading="lazy">
+                <img class="slide" src="images/fastfood-search.png" alt="Search screen with past searches filtered by rating" loading="lazy">
+                <img class="slide" src="images/fastfood-profile.png" alt="Profile screen with saved restaurants" loading="lazy">
+              </div>
+              <div class="slideshow__dots"></div>
+            </div>
+          </div>
+          <div class="card__info">
+            <div class="labels">
+              <span class="path">fastfood-tracker/</span>
+              <span class="status status--live">● in progress</span>
+              <span class="status">team project</span>
+            </div>
+            <h3 class="card__title card__title--lg">FastFood Health Tracker</h3>
+            <p class="card__text card__text--lg">Built with a team for Hack4Impact at UTK. A map of Knoxville restaurants, each scored out of 100 by combining health inspection results, food quality and menu healthiness. Tap a place to see why it scored the way it did, down to what inspectors found. I'm building the location data and the Google Maps integration.</p>
+            <div class="tags"><span>React</span><span>TypeScript</span><span>Vite</span><span>Google Maps API</span><span>Vitest</span></div>
+            <div class="card__links"><a href="fastfood.html">→ write-up</a><a href="https://idyllic-nougat-4bcbb5.netlify.app/" target="_blank" rel="noopener">→ live demo</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="section" id="roadmap">
+      <div class="container split">
+        <div class="split__intro reveal">
+          <h2><span class="num">02</span>Roadmap</h2>
+          <p>What's next. This page grows as I ship — check back, or follow along on GitHub.</p>
+        </div>
+        <div class="term reveal">
+          <div class="term__cmd">$ git log --oneline --graph</div>
+          <ol class="term__log">
+            <!-- One line per current project. To add one, copy a line below and change the text. -->
+            <li class="reveal"><b>*</b><span class="when">next</span><span class="head">HEAD</span><span class="msg">feat(wafted): public beta on iOS + Android</span><span class="date">in progress</span></li>
+            <li class="reveal"><b>*</b><span class="when">next</span><span class="msg">feat(fastfood-tracker): Knoxville location data + Google Maps integration</span><span class="date">in progress</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- STACK -->
+    <section class="section" id="stack">
+      <div class="container stack-40">
+        <h2 class="reveal"><span class="num">03</span>Stack</h2>
+        <div class="groups">
+          <div class="group reveal"><p class="comment">languages[]</p><div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">C++</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">HTML / CSS</span></div></div>
+          <div class="group reveal"><p class="comment">frameworks[]</p><div class="chips"><span class="chip">React</span><span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">Node.js</span><span class="chip">Vite</span></div></div>
+          <div class="group reveal"><p class="comment">tools[]</p><div class="chips"><span class="chip">Firebase</span><span class="chip">Cloudinary</span><span class="chip">Google Maps API</span><span class="chip">Vitest</span><span class="chip">Git / GitHub</span><span class="chip">Figma</span><span class="chip">AI-assisted development</span><span class="chip">Claude Code</span></div></div>
+          <div class="group reveal"><p class="comment">security[]</p><div class="chips"><span class="chip">Threat analysis</span><span class="chip">Network security</span><span class="chip">Incident response</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="container stack-32">
+        <p class="prompt prompt--dark reveal">$ ./contact --open</p>
+        <h2 class="contact__title reveal">Let's build something<span class="accent">_</span></h2>
+        <p class="contact__text reveal">Looking for internship and project opportunities. My inbox is open — I usually reply within a day.</p>
+        <div class="hero__ctas reveal">
+          <a class="btn btn--accent" href="mailto:tmcdon22@vols.utk.edu">tmcdon22@vols.utk.edu</a>
+          <a class="btn btn--ghost" href="https://github.com/MyLastCode" target="_blank" rel="noopener">github ↗</a>
+          <a class="btn btn--ghost" href="https://www.linkedin.com/in/tyler-mcdonald-05465a417/" target="_blank" rel="noopener">linkedin ↗</a>
+        </div>
+        <footer class="footer"><span>© 2026 Tyler McDonald</span><span>// EOF</span></footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

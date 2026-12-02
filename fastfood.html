@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FastFood Health Tracker — Project Write-up · Tyler McDonald</title>
+  <meta name="description" content="A Hack4Impact UTK team project: a map that scores restaurants on health inspections, food quality and menu healthiness.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><div class="progress__bar"></div></div>
+
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a href="index.html" class="logo">~/tyler-mcdonald<span class="cursor" aria-hidden="true"></span></a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="index.html#projects">← ./projects</a>
+        <span class="nav__divider" aria-hidden="true"></span>
+        <a class="btn btn--accent btn--sm" href="https://idyllic-nougat-4bcbb5.netlify.app/" target="_blank" rel="noopener">live demo ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero dots">
+      <div class="container cs-hero">
+        <div class="cs-hero__intro">
+          <p class="prompt reveal">$ cat fastfood-tracker/README.md</p>
+          <h1 class="hero__name reveal">FastFood Health Tracker</h1>
+          <p class="hero__tagline reveal">Know how healthy a place is <mark>before you walk in</mark>, in one score you can read at a glance.</p>
+          <dl class="cs-meta reveal">
+            <div><dt>team</dt><dd>Hack4Impact at UTK</dd></div>
+            <div><dt>my role</dt><dd>Location data and Google Maps integration</dd></div>
+            <div><dt>timeline</dt><dd>Nov 2026 – present</dd></div>
+            <div><dt>status</dt><dd><span class="status status--live">● early development</span></dd></div>
+          </dl>
+        </div>
+        <div class="slideshow reveal" data-slideshow aria-roledescription="carousel" aria-label="FastFood Health Tracker app screens">
+          <div class="phone phone--lg">
+            <img class="slide is-active" src="images/fastfood-map.png" alt="Map of restaurants, each pin showing a score out of 100">
+            <img class="slide" src="images/fastfood-detail-good.png" alt="Restaurant card with its overall score and inspection, food quality and healthiness scores" loading="lazy">
+            <img class="slide" src="images/fastfood-report.png" alt="Full report explaining a restaurant's score and what inspectors found" loading="lazy">
+            <img class="slide" src="images/fastfood-search.png" alt="Search screen with past searches filtered by rating" loading="lazy">
+            <img class="slide" src="images/fastfood-profile.png" alt="Profile screen with saved restaurants" loading="lazy">
+          </div>
+          <div class="slideshow__dots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="section">
+      <div class="container cs-row">
+        <h2 class="reveal"><span class="num">01</span>Overview</h2>
+        <div class="prose reveal">
+          <p>Eating out, it's hard to tell how healthy a restaurant really is. Inspection reports are buried on government sites, reviews talk about taste, and nutrition facts live in PDFs. We're building a map of Knoxville restaurants that pulls those together into one score out of 100.</p>
+          <p>The score combines three things: what health inspectors found, how good the food is, and how healthy the menu is. Tap any pin to see the breakdown in plain language, like "clean kitchen and well-reviewed food, with a few saltier dishes", then open the full report to see exactly what inspectors flagged.</p>
+          <p class="note">This is an early project. The demo is a clickable prototype, and its restaurants and scores are sample data.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SO FAR -->
+    <section class="section">
+      <div class="container stack-40">
+        <h2 class="reveal"><span class="num">02</span>What's built so far</h2>
+        <div class="grid-2">
+          <article class="card reveal">
+            <p class="path">prototype/</p>
+            <h3 class="card__title">A clickable prototype</h3>
+            <p class="card__text">The full flow works in the browser: a map with color- and shape-coded score pins, a restaurant card, a full report, search with rating filters, and a profile for saved places. The pins use both color and shape, so a rating never depends on color alone.</p>
+          </article>
+          <article class="card reveal">
+            <p class="path">src/engine/</p>
+            <h3 class="card__title">A tested healthiness score</h3>
+            <p class="card__text">The team's scoring engine rates menu items on nutrition, using a published nutrient-profiling model, and on ingredients, such as processed meat or frying. It can also rank items against a personal goal like cutting or heart health. It's checked against thousands of foods from a USDA database, and it's covered by automated tests that run in GitHub Actions.</p>
+          </article>
+          <article class="card reveal">
+            <p class="path">scripts/inject/ · my part</p>
+            <h3 class="card__title">Location data for Knoxville</h3>
+            <p class="card__text">This is the piece I'm working on. A script finds the Knoxville locations of each fast-food chain and local restaurant through the Google Places API, drops look-alikes (a tile shop called "Subway"), and removes duplicates. A validator then checks the data before it reaches the map.</p>
+          </article>
+          <article class="card reveal">
+            <p class="path">components/Map/ · my part</p>
+            <h3 class="card__title">Google Maps integration</h3>
+            <p class="card__text">I'm also wiring the locations into an interactive Google Map, where each pin shows a restaurant's score. Google limits what Places data an app can store and for how long, so we wrote down what we keep. The validator fails any location older than Google's 30-day limit, so stale data can't slip into the app.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STACK + NEXT -->
+    <section class="section">
+      <div class="container cs-row">
+        <h2 class="reveal"><span class="num">03</span>Stack &amp; next steps</h2>
+        <div class="prose reveal">
+          <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Vite</span><span class="chip">Google Maps API</span><span class="chip">Vitest</span><span class="chip">GitHub Actions</span></div>
+          <h3 class="prose__h">Next up</h3>
+          <ul class="ticks">
+            <li>Finish the Knoxville location data and the Google Maps integration</li>
+            <li>Connect the scoring engine to the real map in place of placeholder scores</li>
+            <li>Bring in real Knoxville inspection records and review data</li>
+            <li>Tune the score against rankings from nutrition experts</li>
+            <li>Turn the prototype screens into the working app</li>
+          </ul>
+          <div class="hero__ctas">
+            <a class="btn btn--dark" href="https://idyllic-nougat-4bcbb5.netlify.app/" target="_blank" rel="noopener">try the demo ↗</a>
+            <a class="btn btn--outline" href="index.html#projects">← back to projects</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="container stack-32">
+        <p class="prompt prompt--dark reveal">$ ./contact --open</p>
+        <h2 class="contact__title reveal">Let's build something<span class="accent">_</span></h2>
+        <div class="hero__ctas reveal">
+          <a class="btn btn--accent" href="mailto:tmcdon22@vols.utk.edu">tmcdon22@vols.utk.edu</a>
+          <a class="btn btn--ghost" href="https://github.com/MyLastCode" target="_blank" rel="noopener">github ↗</a>
+          <a class="btn btn--ghost" href="https://www.linkedin.com/in/tyler-mcdonald-05465a417/" target="_blank" rel="noopener">linkedin ↗</a>
+        </div>
+        <footer class="footer"><span>© 2026 Tyler McDonald</span><span>// EOF</span></footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

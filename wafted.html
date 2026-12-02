@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wafted — Case Study · Tyler McDonald</title>
+  <meta name="description" content="How I designed and built Wafted, a social mobile app for cataloging and sharing fragrance collections, with React Native, Expo and Firebase.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><div class="progress__bar"></div></div>
+
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a href="index.html" class="logo">~/tyler-mcdonald<span class="cursor" aria-hidden="true"></span></a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="index.html#projects">← ./projects</a>
+        <span class="nav__divider" aria-hidden="true"></span>
+        <a class="btn btn--accent btn--sm" href="https://github.com/MyLastCode/wafted-app" target="_blank" rel="noopener">repo ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero dots">
+      <div class="container cs-hero">
+        <div class="cs-hero__intro">
+          <p class="prompt reveal">$ cat wafted/CASE_STUDY.md</p>
+          <h1 class="hero__name reveal">Wafted</h1>
+          <p class="hero__tagline reveal">A social app for <mark>cataloging and sharing</mark> a fragrance collection. Every scent leaves a trail.</p>
+          <dl class="cs-meta reveal">
+            <div><dt>role</dt><dd>Solo — design, front end, back end</dd></div>
+            <div><dt>timeline</dt><dd>Sep 2026 – present</dd></div>
+            <div><dt>platform</dt><dd>iOS + Android</dd></div>
+            <div><dt>status</dt><dd><span class="status status--live">● in progress</span></dd></div>
+          </dl>
+        </div>
+        <div class="slideshow reveal" data-slideshow aria-roledescription="carousel" aria-label="Wafted app screens">
+          <div class="phone phone--lg">
+            <img class="slide is-active" src="images/wafted-collection.jpg" alt="Collection screen: fragrances shown as bottles on shelves, dark mode">
+            <img class="slide" src="images/wafted-fragrance-detail-light.jpg" alt="Fragrance detail with an accord aura, main accords and a note pyramid" loading="lazy">
+            <img class="slide" src="images/wafted-add-to-collection-light.jpg" alt="Added to your shelf confirmation after adding a bottle" loading="lazy">
+            <img class="slide" src="images/wafted-collection-grid-light.jpg" alt="Collection grid with a pinned Signature 4, light mode" loading="lazy">
+            <img class="slide" src="images/wafted-fragrance-detail-dark.jpg" alt="Fragrance detail, dark mode" loading="lazy">
+            <img class="slide" src="images/wafted-settings-dark.jpg" alt="Sounds and haptics settings, dark mode" loading="lazy">
+          </div>
+          <div class="slideshow__dots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="section">
+      <div class="container cs-row">
+        <h2 class="reveal"><span class="num">01</span>Overview</h2>
+        <div class="prose reveal">
+          <p>Wafted lets people log the fragrances they own, show them off as a visual collection, and follow other collectors. You can add a bottle by hand or pick it from a catalog of about 10,000 fragrances. Each one gets a detail page that breaks it down into accords and notes, and you can post about what you're wearing to a social feed.</p>
+          <p>I started it as a personal project to learn full-stack mobile development properly: not just screens, but accounts, a real database, security, and the small details that make an app feel finished. I designed every screen in Figma first, then built the app to match.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUMBERS -->
+    <section class="section section--tight">
+      <div class="container">
+        <ul class="stats">
+          <li class="reveal"><b>~10k</b><span>fragrances in the searchable catalog</span></li>
+          <li class="reveal"><b>29</b><span>screens, each designed in light and dark mode</span></li>
+          <li class="reveal"><b>0</b><span>custom servers: security lives in tested Firestore rules</span></li>
+          <li class="reveal"><b>1:1</b><span>color tokens matched to the Figma variables</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- DESIGN -->
+    <section class="section">
+      <div class="container cs-row">
+        <h2 class="reveal"><span class="num">02</span>Design</h2>
+        <div class="prose reveal">
+          <p>The visual idea is <em>quiet canvas, loud moments</em>. Most of the interface stays calm and neutral so the fragrances supply the color. Every bottle gets a soft gradient "aura" built from its top accord families, so a citrus scent glows yellow and a woody one glows brown, and a collection reads at a glance.</p>
+          <p>The rewarding moments are saved for things that matter, like adding a bottle to your shelf, which gets motion, a sound and a haptic tap. Everything else stays out of the way.</p>
+          <ul class="ticks">
+            <li>Every screen laid out in Figma in light and dark mode before any code</li>
+            <li>Color tokens in the code match the Figma variables one to one, so design changes move straight into the app</li>
+            <li>Two ways to view a collection: a filterable grid, or a "shelf" of standing bottles</li>
+            <li>Undo instead of "are you sure?" when deleting, plus skeleton loading states and staggered fade-ins</li>
+            <li>All motion respects the system's Reduce Motion setting</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENGINEERING -->
+    <section class="section">
+      <div class="container stack-40">
+        <h2 class="reveal"><span class="num">03</span>Engineering highlights</h2>
+        <div class="grid-2">
+          <article class="card reveal">
+            <p class="path">firestore.rules</p>
+            <h3 class="card__title">No server, so the rules are the backend</h3>
+            <p class="card__text">The app talks to Firestore directly, which means a modified client could try to edit anyone's data. Security rules are the only thing stopping it. I wrote them so each user can only touch their own data, and so follower counts can only change in the same write that creates or deletes a real follow. That stops anyone from inflating counts. Private accounts, follow requests and unique usernames have their own rule tests, which run against the Firestore emulator.</p>
+          </article>
+          <article class="card reveal">
+            <p class="path">fragrances/</p>
+            <h3 class="card__title">One catalog, two kinds of entry</h3>
+            <p class="card__text">The shared catalog and each user's personal bottles live in the same collection. Catalog entries are approved and have no owner. Personal entries belong to a user and can link back to the catalog entry they came from, so a bottle you add from the catalog keeps its accords and notes. I seeded the catalog from a public Kaggle dataset, ranked by popularity and capped to fit Firestore's free tier.</p>
+          </article>
+          <article class="card reveal">
+            <p class="path">components/liveliness/</p>
+            <h3 class="card__title">Making it feel alive</h3>
+            <p class="card__text">The accord auras are drawn with Skia so they stay smooth on the phone's GPU. Animations use Reanimated, gestures use Gesture Handler, and reward moments add haptics and sound. Deletes are reversible, follows update instantly before the server confirms, and sheets can be swiped away.</p>
+          </article>
+          <article class="card reveal">
+            <p class="path">functions/src/index.ts</p>
+            <h3 class="card__title">The one thing that needed a server</h3>
+            <p class="card__text">Apple requires apps with Sign in with Apple to revoke the user's tokens when they delete their account. That needs a key from my Apple Developer account, which must never ship inside the app. So it runs in a single Firebase Cloud Function, with the key stored as a secret.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STACK -->
+    <section class="section">
+      <div class="container cs-row">
+        <h2 class="reveal"><span class="num">04</span>Stack</h2>
+        <div class="groups reveal">
+          <div class="group"><p class="comment">app[]</p><div class="chips"><span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">Expo Router</span><span class="chip">TypeScript</span></div></div>
+          <div class="group"><p class="comment">backend[]</p><div class="chips"><span class="chip">Firebase Auth</span><span class="chip">Firestore</span><span class="chip">Cloud Functions</span><span class="chip">Cloudinary</span></div></div>
+          <div class="group"><p class="comment">feel[]</p><div class="chips"><span class="chip">Reanimated</span><span class="chip">Skia</span><span class="chip">Haptics</span><span class="chip">Figma</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEARNED / NEXT -->
+    <section class="section">
+      <div class="container cs-row">
+        <h2 class="reveal"><span class="num">05</span>What I learned</h2>
+        <div class="prose reveal">
+          <p><b>Security is a design problem, not an afterthought.</b> Without a server, I had to think about what a dishonest client could do on every write, and then prove the rules held with tests.</p>
+          <p><b>Designing first makes building faster.</b> Having every screen settled in Figma, with tokens that match the code, meant I spent my build time on behavior instead of moving pixels around.</p>
+          <p><b>Know where it won't scale.</b> Catalog search filters on the phone today, which is fine at 10,000 entries but won't hold up past that. It's the first thing on the list to move to a dedicated search service.</p>
+          <h3 class="prose__h">Next up</h3>
+          <ul class="ticks">
+            <li>Public beta on iOS and Android</li>
+            <li>Move catalog search to a search service like Algolia or Typesense</li>
+            <li>A moderation queue for user-submitted catalog entries</li>
+            <li>Two-factor sign-in, and a "Trending this week" row on Discover</li>
+          </ul>
+          <div class="hero__ctas">
+            <a class="btn btn--dark" href="https://github.com/MyLastCode/wafted-app" target="_blank" rel="noopener">view the code ↗</a>
+            <a class="btn btn--outline" href="index.html#projects">← back to projects</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="container stack-32">
+        <p class="prompt prompt--dark reveal">$ ./contact --open</p>
+        <h2 class="contact__title reveal">Let's build something<span class="accent">_</span></h2>
+        <div class="hero__ctas reveal">
+          <a class="btn btn--accent" href="mailto:tmcdon22@vols.utk.edu">tmcdon22@vols.utk.edu</a>
+          <a class="btn btn--ghost" href="https://github.com/MyLastCode" target="_blank" rel="noopener">github ↗</a>
+          <a class="btn btn--ghost" href="https://www.linkedin.com/in/tyler-mcdonald-05465a417/" target="_blank" rel="noopener">linkedin ↗</a>
+        </div>
+        <footer class="footer"><span>© 2026 Tyler McDonald</span><span>// EOF</span></footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
