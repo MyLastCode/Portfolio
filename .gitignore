@@ -1,2 +1,20 @@
-*.docx
+# Only the files the website needs are tracked. Everything else in this
+# folder (drafts, Word files, notes) stays on your computer.
+
+# Ignore everything at the top level...
+/*
+
+# ...then let back in what the site uses.
+!/.gitignore
+!/README.md
+!/*.html
+!/styles.css
+!/main.js
+!/resume.pdf
+!/images/
+
+# Never publish Office lock files or OS clutter, even inside images/
 ~$*
+.DS_Store
+Thumbs.db
+desktop.ini
